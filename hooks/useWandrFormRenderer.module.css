@@ -1,0 +1,290 @@
+.generatedForm :global(.ant-form-item) {
+  margin-bottom: 0;
+}
+
+.fieldLabel {
+  display: block;
+  margin-bottom: 8px;
+  color: rgba(255, 255, 255, 0.64);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.control:global(.ant-input-affix-wrapper),
+.control:global(.ant-picker),
+.control:global(.ant-input),
+.control:global(.ant-input-number),
+.control :global(.ant-select-selector) {
+  min-height: 48px;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+  border-radius: 10px !important;
+  background: rgba(86, 69, 107, 0.68) !important;
+  color: rgba(255, 255, 255, 0.9) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background 160ms ease;
+}
+
+.control:global(.ant-input-affix-wrapper),
+.control:global(.ant-picker) {
+  padding-inline: 18px;
+}
+
+.control:global(.ant-select) {
+  --ant-select-selector-bg: rgba(86, 69, 107, 0.68);
+  --ant-select-clear-bg: rgba(86, 69, 107, 0.68);
+  --ant-select-option-selected-bg: rgba(204, 93, 145, 0.28);
+  --ant-select-option-active-bg: rgba(242, 167, 195, 0.14);
+  --ant-select-multiple-item-bg: rgba(204, 93, 145, 0.24);
+  --ant-select-multiple-item-border-color: rgba(242, 167, 195, 0.22);
+  --ant-color-bg-container: rgba(45, 32, 64, 0.94);
+  --ant-color-bg-elevated: rgba(45, 32, 64, 0.98);
+  --ant-color-border: rgba(255, 255, 255, 0.18);
+  --ant-color-primary: #cc5d91;
+  --ant-color-primary-hover: #df72a4;
+  --ant-color-text: rgba(255, 255, 255, 0.88);
+  --ant-color-text-placeholder: rgba(255, 255, 255, 0.48);
+  --ant-color-icon: rgba(255, 255, 255, 0.44);
+  --ant-color-icon-hover: rgba(255, 255, 255, 0.74);
+  --ant-select-multi-item-background:var(--ant-color-primary);
+}
+
+.control:global(.ant-select) :global(.ant-select-selector),
+.control:global(.ant-select-outlined:not(.ant-select-customize-input)) :global(.ant-select-selector),
+.control:global(.ant-select-single:not(.ant-select-customize-input)) :global(.ant-select-selector) {
+  width: 100%;
+  min-height: 38px;
+  height: 38px !important;
+  padding: 2px 12px !important;
+  border-radius: 10px !important;
+  background: var(--ant-select-selector-bg) !important;
+  background-color: var(--ant-select-selector-bg) !important;
+  background-image: none !important;
+}
+
+.control:global(.ant-select) :global(.ant-select-content-item) {
+    margin: 3px !important;
+
+}
+.control:global(.ant-select),
+.control:global(.ant-select) :global(.ant-select-selector),
+.control:global(.ant-select) :global(.ant-select-selection-wrap),
+.control:global(.ant-select) :global(.ant-select-selection-search) {
+  width: 100% !important;
+}
+
+.control:global(.ant-select:not(.ant-select-disabled):not(.ant-select-customize-input)) :global(.ant-select-selector) {
+  background-color: var(--ant-select-selector-bg) !important;
+}
+
+.control:global(.ant-select) :global(.ant-select-selection-search-input) {
+  height: 36px !important;
+}
+
+.control:global(.ant-select) :global(.ant-select-selection-item),
+.control:global(.ant-select) :global(.ant-select-selection-placeholder) {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  color: rgba(255, 255, 255, 0.58) !important;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.control:global(.ant-input-affix-wrapper:hover),
+.control:global(.ant-input-affix-wrapper-focused),
+.control:global(.ant-picker:hover),
+.control:global(.ant-picker-focused),
+.control:global(.ant-select:hover) :global(.ant-select-selector),
+.control:global(.ant-select-focused) :global(.ant-select-selector) {
+  border-color: rgba(242, 167, 195, 0.52) !important;
+  background: rgba(92, 75, 113, 0.78) !important;
+  box-shadow: 0 0 0 2px rgba(242, 167, 195, 0.12) !important;
+}
+
+.control:global(.ant-select:hover) :global(.ant-select-selector),
+.control:global(.ant-select-focused) :global(.ant-select-selector),
+.control:global(.ant-select-open) :global(.ant-select-selector) {
+  background: rgba(92, 75, 113, 0.78) !important;
+  background-color: rgba(92, 75, 113, 0.78) !important;
+  background-image: none !important;
+}
+
+.control:global(.ant-select) :global(.ant-select-clear) {
+  color: rgba(255, 255, 255, 0.5) !important;
+  background: var(--ant-select-clear-bg) !important;
+}
+
+.control:global(.ant-select) :global(.ant-select-clear:hover) {
+  color: rgba(255, 255, 255, 0.82) !important;
+}
+
+.control :global(.ant-input),
+.control:global(.ant-input),
+.control :global(.ant-picker-input input),
+.control:global(.ant-input-number) input {
+  color: rgba(255, 255, 255, 0.92) !important;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.control :global(.ant-input) {
+  background: transparent !important;
+}
+
+.control :global(.ant-input::placeholder),
+.control:global(.ant-input::placeholder),
+.control :global(.ant-picker-input input::placeholder) {
+  color: rgba(255, 255, 255, 0.45) !important;
+  font-weight: 600;
+}
+
+.control :global(.ant-input-prefix),
+.control :global(.ant-input-suffix),
+.control :global(.ant-picker-suffix),
+.control :global(.ant-select-arrow) {
+  color: rgba(255, 255, 255, 0.38) !important;
+}
+
+.segmented:global(.ant-segmented) {
+  --ant-segmented-item-selected-bg: #cc5d91;
+  --ant-segmented-item-selected-color: #fff;
+  --ant-segmented-track-bg: rgba(67, 51, 88, 0.68);
+  min-height: 52px;
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: rgba(67, 51, 88, 0.68) !important;
+}
+
+.segmented :global(.ant-segmented-group) {
+  height: 100%;
+}
+
+.segmented :global(.ant-segmented-item) {
+  min-height: 36px;
+  border-radius: 9px;
+  color: rgba(255, 255, 255, 0.58) !important;
+  font-weight: 650;
+}
+
+.segmented :global(.ant-segmented-item-label) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  line-height: 1;
+}
+
+.segmented :global(.ant-segmented-item-selected) {
+  background: #cc5d91 !important;
+  background-color: #cc5d91 !important;
+  color: #fff !important;
+  font-weight: 700;
+  box-shadow: none !important;
+}
+
+.submitItem {
+  margin-top: 8px;
+  margin-bottom: 0;
+}
+
+.submitButton:global(.ant-btn) {
+  min-height: 50px;
+  border-radius: 9px;
+  border-color: rgba(204, 93, 145, 0.75);
+  background: #cc5d91;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+.switch:global(.ant-switch) {
+  background: rgba(86, 69, 107, 0.78) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.switch:global(.ant-switch:hover:not(.ant-switch-disabled)) {
+  background: rgba(98, 78, 120, 0.86) !important;
+}
+
+.switch:global(.ant-switch.ant-switch-checked),
+.switch:global(.ant-switch.ant-switch-checked:hover:not(.ant-switch-disabled)) {
+  background: #cc5d91 !important;
+  border-color: rgba(242, 167, 195, 0.46);
+}
+
+.switch:global(.ant-switch) :global(.ant-switch-handle::before) {
+  background: #ead6e6 !important;
+}
+
+.switch:global(.ant-switch.ant-switch-checked) :global(.ant-switch-handle::before) {
+  background: #fff0f7 !important;
+}
+
+.submitButton:global(.ant-btn:hover),
+.submitButton:global(.ant-btn:focus) {
+  border-color: #df72a4 !important;
+  background: #df72a4 !important;
+  color: #fff !important;
+}
+
+.submitButton:global(.ant-btn[disabled]),
+.submitButton:global(.ant-btn[disabled]:hover) {
+  border-color: rgba(204, 93, 145, 0.42) !important;
+  background: rgba(204, 93, 145, 0.6) !important;
+  color: rgba(255, 255, 255, 0.58) !important;
+}
+
+.selectDropdown:global(.ant-select-dropdown),
+.pickerDropdown :global(.ant-picker-panel-container) {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  background: rgba(45, 32, 64, 0.98) !important;
+  box-shadow: 0 18px 40px rgba(12, 7, 24, 0.35);
+}
+
+.selectDropdown:global(.ant-select-dropdown) {
+  padding: 8px;
+}
+
+.selectDropdown :global(.ant-select-item) {
+  min-height: 38px;
+  border-radius: 8px;
+  color: rgba(255, 255, 255, 0.78) !important;
+  font-weight: 600;
+}
+
+.selectDropdown :global(.ant-select-item-option-active) {
+  background: rgba(242, 167, 195, 0.14) !important;
+}
+
+.selectDropdown :global(.ant-select-item-option-selected) {
+  background: rgba(204, 93, 145, 0.28) !important;
+  color: #ffd4e5 !important;
+}
+
+.pickerDropdown :global(.ant-picker-panel-container) {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.pickerDropdown :global(.ant-picker-header),
+.pickerDropdown :global(.ant-picker-content th),
+.pickerDropdown :global(.ant-picker-cell) {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+.pickerDropdown :global(.ant-picker-cell-in-view) {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.pickerDropdown :global(.ant-picker-cell-selected .ant-picker-cell-inner) {
+  background: #cc5d91 !important;
+  color: #fff !important;
+}

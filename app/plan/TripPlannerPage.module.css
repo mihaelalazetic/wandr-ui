@@ -1,0 +1,99 @@
+.plannerStage {
+  position: relative;
+  isolation: isolate;
+}
+
+.heroPanel {
+  background: var(--primary-base);
+  border: 1px solid color-mix(in srgb, white 9%, transparent);
+  border-radius: 28px;
+  box-shadow: 0 26px 70px var(--shadow-soft);
+}
+
+.workspace {
+  position: relative;
+}
+
+.introText {
+  text-shadow: 0 2px 24px color-mix(in srgb, var(--primary-strong) 76%, transparent);
+}
+
+.stepShell {
+  overflow: hidden;
+  border-radius: 24px;
+}
+
+.stepShell::before {
+  content: "";
+  position: absolute;
+  left: 2rem;
+  top: 0;
+  width: 8rem;
+  height: 3px;
+  background: var(--accent-strong);
+  border-radius: 999px;
+}
+
+.routePanel {
+  border-radius: 22px;
+}
+
+.routeRail {
+  position: relative;
+}
+
+.routeRail::before {
+  content: "";
+  position: absolute;
+  bottom: 14px;
+  left: 23px;
+  top: 14px;
+  width: 2px;
+  background: color-mix(in srgb, white 16%, transparent);
+}
+
+.routeItem {
+  position: relative;
+  transition:
+    background 200ms ease,
+    transform 200ms ease;
+}
+
+.routeItem:hover {
+  transform: translateX(2px);
+}
+
+.navShell {
+  border-radius: 22px;
+}
+
+.destinationButton:nth-child(2n) {
+  border-radius: 999px;
+}
+
+.destinationButton:nth-child(2n + 1) {
+  border-radius: 999px;
+}
+
+.optionShell:nth-child(3n + 1) {
+  border-radius: 24px;
+}
+
+.optionShell:nth-child(3n + 2) {
+  border-radius: 24px;
+}
+
+.optionShell:nth-child(3n) {
+  border-radius: 24px;
+}
+
+.resultShell,
+.loadingShell {
+  border-radius: 28px;
+}
+
+@media (max-width: 767px) {
+  .stepShell::before {
+    display: none;
+  }
+}

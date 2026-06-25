@@ -2,21 +2,6 @@
 
 import React, { useEffect } from 'react';
 
-declare global {
-  namespace JSX {
-    interface IntrinsicElements {
-      'dotlottie-wc': {
-        src?: string;
-        speed?: string | number;
-        loop?: boolean;
-        autoplay?: boolean;
-        style?: React.CSSProperties;
-        [key: string]: any;
-      };
-    }
-  }
-}
-
 export function VideoBackground() {
   useEffect(() => {
     const script = document.createElement('script');
@@ -39,21 +24,11 @@ export function VideoBackground() {
 
       {/* Lottie animation background */}
       <div className="absolute inset-0 z-0 w-full h-full pointer-events-none overflow-hidden">
-        {React.createElement('dotlottie-wc', {
-          src: 'https://lottie.host/73ba9f64-e774-4a3e-b319-ede4b38ecfc7/Ma2q9XMB6n.lottie',
-          speed: '1',
-          loop: true,
-          autoplay: true,
-          style: {
-            width: '100%',
-            height: '100%',
-            display: 'block',
-          },
-        })}
+        <iframe style={{ width: '100%', height: '105%', display: 'block' }} src="https://lottie.host/embed/73ba9f64-e774-4a3e-b319-ede4b38ecfc7/Ma2q9XMB6n.lottie"></iframe>
       </div>
 
       {/* Overlay for content readability */}
-      <div className="absolute inset-0 z-10 pointer-events-none" style={{ backgroundColor: 'rgba(45, 32, 64, 0.3)' }} />
+      <div className="absolute inset-0 z-10 pointer-events-none" style={{ backgroundColor: 'rgba(45, 32, 64, 0.1)' }} />
     </>
   );
 }

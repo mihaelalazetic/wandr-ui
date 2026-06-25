@@ -1,0 +1,28 @@
+.accentTitle {
+  text-shadow: 0 0 40px var(--wandr-title-glow);
+}
+
+.copyText {
+  text-shadow: 0 1px 12px var(--wandr-copy-glow);
+}
+
+.ctaShape {
+  fill: url("#heroCtaFill");
+  stroke: var(--wandr-cta-border);
+  transition:
+    fill 300ms ease,
+    stroke 300ms ease;
+}
+
+.ctaShapeHover:hover .ctaShape {
+  fill: var(--wandr-cta-fill-hover);
+  stroke: var(--wandr-cta-border-hover);
+}
+
+.ctaStroke {
+  stroke: var(--wandr-cta-stroke);
+}
+
+.benefitList {
+  text-shadow: none;
+}

@@ -1,210 +1,135 @@
 'use client';
 
-import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
+import { ArrowRight, Sparkles } from 'lucide-react';
+import { SiteNavbar } from '@/components/navigation/SiteNavbar';
+import styles from './HeroSection.module.css';
 import { VideoBackground } from './video-background';
-import { Button, Input, Select, DatePicker, Segmented, Space } from 'antd';
-import { themeTokens } from '@/theme/theme-tokens';
+
+const featurePills = [
+  'AI day-by-day plans',
+  'Built around your vibe',
+  'Free to start',
+];
 
 export function HeroSection() {
-  const router = useRouter();
-  const [planType, setPlanType] = useState<'dates' | 'days'>('dates');
-  const [destination, setDestination] = useState('');
-
-  const handleBuild = () => {
-    if (destination) {
-      router.push(`/plan?destination=${destination}&planType=${planType}`);
-    }
-  };
-
   return (
-    <section className="relative w-full overflow-hidden flex flex-col" style={{ height: '100vh', minHeight: '100vh' }}>
-      {/* Video background - fills entire section */}
+    <section
+      className="relative flex h-screen min-h-screen w-full flex-col overflow-hidden"
+    >
       <VideoBackground />
 
-      {/* Content wrapper - positioned on top of background */}
       <div className="relative z-20 flex-1 flex flex-col justify-start gap-6 px-6 pt-6 pb-10 md:px-12 lg:px-16 overflow-hidden">
-        {/* Top section - Brand and Badge */}
-        <div className="flex justify-between items-center">
-          <div className="text-2xl font-bold text-[#F2A7C3]">wandr</div>
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/10 backdrop-blur-md rounded-full text-xs font-semibold text-white/80 border border-white/20">
-            <span>✨</span>
-            AI-powered itineraries
-          </div>
-        </div>
-
-        {/* Middle section - Two column layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center flex-1">
-          {/* Left side - Headline, description & badges */}
-          <div className="space-y-8">
-            <div className="space-y-4">
-              <h1
-                className="text-5xl md:text-6xl lg:text-7xl leading-tight drop-shadow-lg mt-4 font-extrabold text-white"
-                style={{ letterSpacing: '-0.03em' }}
-              >
-                Your trip.
-                <br />
-                Your way.
-              </h1>
-
-              <h2
-                className="text-[#FF6EB4] font-black inline-block"
-                style={{
-                  fontSize: '3.5rem',
-                  textShadow: '0 0 40px rgba(196,91,138,0.4)',
-                  letterSpacing: '-0.03em',
-                  lineHeight: '1.1',
-                }}
-              >
-                Perfectly
-                <br />
-                planned.
-              </h2>
+        <SiteNavbar
+          rightSlot={
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/10 backdrop-blur-md rounded-full text-xs font-semibold text-white/80 border border-white/20">
+              <span>*</span>
+              AI-powered itineraries
             </div>
+          }
+        />
 
-            <p className="text-lg text-white leading-relaxed max-w-lg font-normal" style={{ textShadow: '0 1px 12px rgba(0,0,0,0.5)' }}>
-              Tell us where you want to go and how you like to travel. Our AI builds a real itinerary — down to the restaurant, the view, and the vibe.
-            </p>
-
-            {/* Feature value props */}
-            <div className="flex gap-3 flex-wrap">
-              {[
-                { icon: '✦', text: 'AI day-by-day plans' },
-                { icon: '✦', text: 'Built around your vibe' },
-                { icon: '✦', text: 'Free to start' },
-              ].map((item, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-center gap-2 px-4 py-2 rounded-full border border-[#C45B8A]/40 bg-[#C45B8A]/10"
-                >
-                  <span style={{ color: '#F2A7C3', fontSize: 13 }}>{item.icon}</span>
-                  <span className="text-white/80 text-xs font-medium">{item.text}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Right side - Form Card */}
-          <div className="flex justify-center lg:justify-end">
-            <div
-              className="w-full max-w-[400px] rounded-2xl border border-white/20 backdrop-blur-md p-8"
-              style={{ backgroundColor: 'rgba(45, 32, 64, 0.4)' }}
+        <div className="relative flex-1 flex flex-col justify-start gap-8 py-18 lg:-translate-y-8 lg:gap-10 lg:py-24">
+          <h1
+            className="grid grid-cols-1 gap-6 text-5xl leading-[0.96] tracking-normal drop-shadow-lg md:text-6xl lg:grid-cols-[minmax(0,1fr)_minmax(280px,420px)_minmax(0,1fr)] lg:items-end lg:text-7xl"
+          >
+            <span
+              className="flex flex-col text-left font-extrabold text-white animate-slideInLeft [animation-delay:160ms]"
             >
-              {/* Card Header */}
-              <div className="flex items-center gap-3 mb-6">
-                <div
-                  className="flex items-center justify-center w-10 h-10 rounded-lg"
-                  style={{ backgroundColor: '#F2A7C3' }}
+              <span>Your trip.</span>
+              <span
+                className={`${styles.accentTitle} mt-2 inline-block text-wandr-pink font-black`}
+              >
+                Perfectly.
+              </span>
+            </span>
+
+            <div className="relative order-last flex justify-center lg:order-0 lg:self-center">
+              <Link
+                href="/plan"
+                aria-label="Start planning and build my itinerary"
+                className={`${styles.ctaShapeHover} animate-ctaCallout group relative block h-38 w-full max-w-105 text-left drop-shadow-2xl transition duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-wandr-rose/60 focus-visible:ring-offset-4 focus-visible:ring-offset-wandr-plum`}
+              >
+                <svg
+                  className="absolute inset-0 h-full w-full overflow-visible"
+                  viewBox="0 0 420 152"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
                 >
-                  <span className="text-lg">⭐</span>
-                </div>
-                <div>
-                  <h3 className="font-semibold text-white text-base">Plan your trip</h3>
-                  <p className="text-xs text-white/60">Powered by AI</p>
-                </div>
-              </div>
-
-              {/* Form Fields */}
-              <Space direction="vertical" style={{ width: '100%' }} size="large">
-                {/* Destination */}
-                <div>
-                  <label className="text-xs font-semibold text-white/70 uppercase tracking-wider block mb-2">
-                    WHERE ARE YOU HEADED?
-                  </label>
-                  <Input
-                    size="large"
-                    placeholder="Barcelona, Tokyo, Paris..."
-                    value={destination}
-                    onChange={(e) => setDestination(e.target.value)}
-                    style={{
-                      backgroundColor: 'rgba(0, 0, 0, 0.2)',
-                      borderColor: 'rgba(255, 255, 255, 0.2)',
-                      color: '#fff',
-                    }}
+                  <defs>
+                    <linearGradient id="heroCtaFill" x1="0" x2="1" y1="0" y2="1">
+                      <stop offset="0%" stopColor="var(--wandr-cta-fill-start)" />
+                      <stop offset="58%" stopColor="var(--wandr-cta-fill-mid)" />
+                      <stop offset="100%" stopColor="var(--wandr-cta-fill-end)" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M0 107C10 86 31 66 59 47C101 18 147 8 194 8C247 8 296 19 337 45C365 63 393 85 420 107C412 130 394 145 370 152H50C26 145 8 130 0 107Z"
+                    strokeWidth="1.4"
+                    vectorEffect="non-scaling-stroke"
+                    className={styles.ctaShape}
                   />
-                </div>
-
-                {/* Travel Vibe */}
-                <div>
-                  <label className="text-xs font-semibold text-white/70 uppercase tracking-wider block mb-2">
-                    TRAVEL VIBE
-                  </label>
-                  <Select
-                    size="large"
-                    placeholder="Select vibe..."
-                    style={{ width: '100%' }}
-                    options={[
-                      { label: 'Adventurous', value: 'adventurous' },
-                      { label: 'Relaxed', value: 'relaxed' },
-                      { label: 'Cultural', value: 'cultural' },
-                      { label: 'Luxury', value: 'luxury' },
-                    ]}
+                  <path
+                    d="M0 107C10 86 31 66 59 47C101 18 147 8 194 8C247 8 296 19 337 45C365 63 393 85 420 107C412 130 394 145 370 152H50C26 145 8 130 0 107Z"
+                    fill="none"
+                    strokeWidth="2"
+                    vectorEffect="non-scaling-stroke"
+                    className={`${styles.ctaStroke} animate-ctaStroke`}
                   />
-                </div>
+                </svg>
 
-                {/* Plan Type */}
-                <div>
-                  <label className="text-xs font-semibold text-white/70 uppercase tracking-wider block mb-2">
-                    PLAN WITH
-                  </label>
-                  <Segmented
-                    value={planType}
-                    onChange={(val) => setPlanType(val as 'dates' | 'days')}
-                    options={[
-                      { label: 'Dates', value: 'dates' },
-                      { label: 'Days', value: 'days' },
-                    ]}
-                    block
-                    style={{
-                      backgroundColor: 'rgba(0, 0, 0, 0.2)',
-                    }}
-                  />
-                </div>
+                <span className="relative z-10 flex h-full flex-col items-center justify-end px-6 pb-7 pt-10 text-center backdrop-blur-[1px] md:px-7">
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-wandr-rose">
+                    Start planning
+                    <Sparkles className="ml-1 inline h-4 w-4 text-wandr-rose" />
+                  </span>
 
-                {/* Dates */}
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className="text-xs font-semibold text-white/70 uppercase block mb-1">START</label>
-                    <DatePicker
-                      size="large"
-                      placeholder="mm/dd/yyyy"
-                      style={{ width: '100%' }}
-                    />
-                  </div>
-                  <div>
-                    <label className="text-xs font-semibold text-white/70 uppercase block mb-1">END</label>
-                    <DatePicker
-                      size="large"
-                      placeholder="mm/dd/yyyy"
-                      style={{ width: '100%' }}
-                    />
-                  </div>
-                </div>
+                  <span className="mt-3 inline-flex items-center justify-center text-2xl font-extrabold leading-tight text-white">
+                    Build my itinerary
+                    <ArrowRight className="animate-ctaArrowNudge ml-2 inline h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  </span>
 
-                {/* CTA Button */}
-                <Button
-                  type="primary"
-                  size="large"
-                  onClick={handleBuild}
-                  disabled={!destination}
-                  style={{
-                    backgroundColor: '#F2A7C3',
-                    borderColor: '#F2A7C3',
-                    color: '#000',
-                    fontWeight: 600,
-                    marginTop: '8px',
-                  }}
-                  className="w-full"
-                >
-                  Build my itinerary
-                </Button>
-
-                {/* Footer text */}
-                <p className="text-xs text-white/40 text-center">
-                  2 min · free · no account needed
-                </p>
-              </Space>
+                  <span className="mt-2 text-xs font-semibold text-white/55">
+                    Personalized in minutes
+                  </span>
+                </span>
+              </Link>
             </div>
+
+            <span
+              className="flex flex-col text-left font-extrabold text-white animate-slideInRight [animation-delay:220ms] lg:text-right"
+            >
+              <span>Your way.</span>
+              <span
+                className={`${styles.accentTitle} mt-2 inline-block text-wandr-pink font-black`}
+              >
+                Planned.
+              </span>
+            </span>
+          </h1>
+
+          <div className="mx-auto max-w-2xl text-center">
+            <p
+              className={`${styles.copyText} text-base leading-relaxed font-semibold text-wandr-copy md:text-lg`}
+            >
+              Tell us where you want to go and how you like to travel. Our AI
+              builds a real itinerary down to the restaurant, the view, and the
+              vibe.
+            </p>
+          </div>
+
+          <div
+            className={`${styles.benefitList} mx-auto flex max-w-2xl flex-wrap items-center justify-center gap-2 animate-slideInUp [animation-delay:300ms]`}
+            aria-label="Wandr benefits"
+          >
+            {featurePills.map((text) => (
+              <span
+                key={text}
+                className="rounded-full border border-wandr-berry/20 bg-white/24 px-3 py-1.5 text-xs font-bold text-wandr-copy backdrop-blur-sm"
+              >
+                {text}
+              </span>
+            ))}
           </div>
         </div>
       </div>
