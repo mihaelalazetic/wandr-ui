@@ -352,6 +352,15 @@
     }
   }
 
+  @keyframes loadingFill {
+    from {
+      width: 6%;
+    }
+    to {
+      width: 96%;
+    }
+  }
+
   @keyframes spin-smooth {
     from {
       transform: rotate(0deg);
@@ -421,6 +430,10 @@
 
   .animate-spin-smooth {
     animation: spin-smooth 2s linear infinite;
+  }
+
+  .animate-loadingFill {
+    animation: loadingFill 1.6s ease-out forwards;
   }
 
   @media (prefers-reduced-motion: reduce) {

@@ -26,7 +26,7 @@ export function SiteNavbar({
 
   return (
     <header
-      className={`grid w-full grid-cols-[1fr_auto_1fr] items-center gap-4 ${className}`}
+      className={`grid w-full min-w-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-4 ${className}`}
     >
       <Link
         href="/"
@@ -35,7 +35,7 @@ export function SiteNavbar({
         wandr
       </Link>
 
-      <div className="flex justify-center">
+      <div className="flex min-w-0 justify-center">
         {navItems.length > 0 ? (
           <nav aria-label="Primary navigation" className="hidden md:block">
             <ul className="flex items-center gap-2">
